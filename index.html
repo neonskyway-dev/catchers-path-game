@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>CATCHER'S PATH — 3D品質検証プロトタイプ</title>
+<meta name="description" content="CATCHER'S PATH：キャッチャー目線の野球ゲーム試作品">
+<script>
+/* when the page cannot start, say why on screen (instead of an endless "loading"), and show model download progress */
+(function () {
+  var got = {}, err = false;
+  function box() { return document.getElementById("loading"); }
+  function show(m) { var l = box(); err = true; if (!l) return; l.style.whiteSpace = "pre-wrap"; l.style.textAlign = "center"; l.style.padding = "24px"; l.style.fontSize = "15px"; l.textContent = "読み込みに失敗しました\n\n" + m; }
+  addEventListener("error", function (e) { show(e.message || String(e)); });
+  addEventListener("unhandledrejection", function (e) { var r = e.reason; show((r && (r.message || r.type)) || String(r)); });
+  window.__progress = function (name, loaded, total) {
+    got[name] = [loaded, total]; var l = box(); if (!l || err) return;
+    var a = 0, b = 0; for (var k in got) { a += got[k][0]; b += got[k][1] || 0; }
+    l.textContent = "モデル読み込み中… " + (a / 1e6).toFixed(1) + (b ? " / " + (b / 1e6).toFixed(1) : "") + " MB";
+  };
+  addEventListener("DOMContentLoaded", function () {
+    var c = document.createElement("canvas");
+    if (!(c.getContext("webgl2") || c.getContext("webgl"))) show("この画面では3D表示（WebGL）が使えません。");
+  });
+})();
+</script>
+  <script type="module" crossorigin src="./assets/index-Cu2sP8j_.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DK-L72Qv.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">
+  <div class="tag">3D VISUAL QUALITY PROTOTYPE<span>暫定モデル / PROVISIONAL — 完成品ではありません</span></div>
+  <div id="pitch" class="glass"><b id="spd">—</b><small>km/h</small><em id="ptype">4シーム</em></div>
+  <div id="loading">モデル読み込み中…</div>
+</div>
+<nav id="ctl" class="glass">
+  <div class="row" id="cams"></div>
+  <div class="row">
+    <button id="play">一時停止</button><button id="slow">スロー ×0.25</button><button id="orbit">自由視点</button>
+  </div>
+</nav>
+</body>
+</html>
